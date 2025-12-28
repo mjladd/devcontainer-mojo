@@ -1,0 +1,50 @@
+{
+	"name": "Mojo",
+	// use the Dockerfile in the current directory
+	// build context of one directory above ('..')
+	"build": {
+		"dockerfile": "Dockerfile",
+		"context": ".."
+	},
+	"customizations": {
+        "settings": {
+            "python.defaultInterpreterPath": "/usr/local/bin/python",
+            "python.linting.enabled": true,
+            "python.linting.pylintEnabled": true,
+            "python.linting.mypyEnabled":true,
+            "editor.insertSpaces": true,
+            "editor.tabSize": 4,
+            "editor.detectIndentation":false,
+            "editor.formatOnSave":false,
+            "[python]": {
+                "editor.formatOnSave": true,
+                "editor.defaultFormatter": "charliemarsh.ruff",
+                "editor.codeActionsOnSave": {
+                    "source.fixAll": "explicit",
+                    "source.organizeImports": "explicit"
+                },
+            "notebook.formatOnSave.enabled": true,
+            "notebook.codeActionsOnSave": {
+                "notebook.source.fixAll": "explicit",
+                "notebook.source.organizeImports": "explicit"
+              }
+            },
+            "python.testing.pytestPath":"/usr/local/bin/pytest",
+            "python.testing.pytestEnabled":true
+        },
+        "shutdownAction": "none",
+        "vscode": {
+            "extensions": [
+				"ms-vscode-remote.remote-containers",
+				"ms-python.python",
+				"ms-toolsai.jupyter",
+				"github.vscode-github-actions",
+				"charliermarsh.ruff",
+				"modular-mojotools.vscode-mojo"
+			]
+        }
+    },
+    "workspaceFolder": "/workspaces/mojo-devcontainer",
+    "postCreateCommand": "bash -c 'cd /workspaces/mojo-devcontainer && export MODULAR_HOME=/root/.modular && export PATH=$MODULAR_HOME/bin:$PATH && if [ ! -f pixi.toml ]; then magic init && magic add mojo && magic install; fi'",
+    "remoteUser": "root"
+}
