@@ -1,5 +1,35 @@
 # README
 
+## Install & Build (Dev Container)
+
+- Base image is pinned to **linux/amd64** to avoid Apple Silicon arch mismatches.
+- Mojo is installed via `uv` during image build.
+
+### Rebuild steps
+
+- VS Code: Command Palette → "Dev Containers: Rebuild Container".
+- Or via terminal:
+
+```bash
+docker build -f .devcontainer/Dockerfile -t mojo-devcontainer .
+```
+
+### Installation pattern
+
+- Uses the new public nightly index:
+
+```bash
+uv pip install --system mojo \
+  --index-url https://dl.modular.com/public/nightly/python/simple/ \
+  --prerelease allow
+```
+
+### Verify
+
+```bash
+mojo --version
+```
+
 ## why mojo
 
 - python look/feel with Rust-like performance

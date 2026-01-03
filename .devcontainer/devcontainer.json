@@ -6,6 +6,7 @@
 		"dockerfile": "Dockerfile",
 		"context": ".."
 	},
+    "runArgs": ["--platform=linux/amd64"],
 	"customizations": {
         "settings": {
             "python.defaultInterpreterPath": "/usr/local/bin/python",
@@ -44,7 +45,15 @@
 			]
         }
     },
-    "workspaceFolder": "/workspaces/mojo-devcontainer",
-    "postCreateCommand": "bash -c 'cd /workspaces/mojo-devcontainer && export MODULAR_HOME=/root/.modular && export PATH=$MODULAR_HOME/bin:$PATH && if [ ! -f pixi.toml ]; then magic init && magic add mojo && magic install; fi'",
+    "workspaceFolder": "/workspaces/devcontainer-mojo",
+    "postCreateCommand": "bash -lc 'mojo --version && zsh --version || echo \"Mojo CLI not found\"'",
+    "remoteEnv": { "SHELL": "/usr/bin/zsh" },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.shell.linux": "/usr/bin/zsh"
+            }
+        }
+    },
     "remoteUser": "root"
 }
